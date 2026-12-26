@@ -1,7 +1,9 @@
 {
-  "current_day": 1,
-  "completed_days": [],
-  "last_topic": null,
-  "last_question": null,
-  "last_run_utc": null
+  "current_day": 2,
+  "completed_days": [
+    "Day 1: Logic Data Types & 4-State vs 2-State Variables"
+  ],
+  "last_topic": "Logic Data Types & 4-State vs 2-State Variables",
+  "last_question": "Why should you prefer 4-state logic over 2-state bit for RTL signals, and what happens if you connect a logic variable to two separate drivers?",
+  "last_run_utc": "2026-12-26T12:13:55.138786+00:00"
 }
