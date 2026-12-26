@@ -1,9 +1,10 @@
 {
-  "current_day": 2,
+  "current_day": 3,
   "completed_days": [
-    "Day 1: Logic Data Types & 4-State vs 2-State Variables"
+    "Day 1: Logic Data Types & 4-State vs 2-State Variables",
+    "Day 2: Combinational Logic with always_comb (MUX and Priority Encoder)"
   ],
-  "last_topic": "Logic Data Types & 4-State vs 2-State Variables",
-  "last_question": "Why should you prefer 4-state logic over 2-state bit for RTL signals, and what happens if you connect a logic variable to two separate drivers?",
-  "last_run_utc": "2026-12-26T12:13:55.138786+00:00"
+  "last_topic": "Combinational Logic with always_comb (MUX and Priority Encoder)",
+  "last_question": "What causes an unintended latch to be inferred inside an always_comb block, how can you guarantee it never happens, and how does the synthesized hardware typically differ between a case statement and an if / else if chain?",
+  "last_run_utc": "2026-12-26T12:46:01.405649+00:00"
 }
