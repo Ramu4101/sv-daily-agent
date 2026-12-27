@@ -1,13 +1,14 @@
 {
-  "current_day": 6,
+  "current_day": 7,
   "completed_days": [
     "Day 1: Logic Data Types & 4-State vs 2-State Variables",
     "Day 2: Combinational Logic with always_comb (MUX and Priority Encoder)",
     "Day 3: Sequential Logic with always_ff (D Flip-Flop with Async Reset)",
     "Day 4: Blocking (=) vs Non-Blocking (<=) Assignments with Pitfalls",
-    "Day 5: Enums and Typedef in SystemVerilog"
+    "Day 5: Enums and Typedef in SystemVerilog",
+    "Day 6: Packed vs Unpacked Arrays and Slicing"
   ],
-  "last_topic": "Enums and Typedef in SystemVerilog",
-  "last_question": "What is the default base type of an enum in SystemVerilog if you do not specify one, why is that risky for RTL design, and what happens if you try to assign a plain logic vector directly to an enum variable?",
-  "last_run_utc": "2026-12-26T21:09:23.088373+00:00"
+  "last_topic": "Packed vs Unpacked Arrays and Slicing",
+  "last_question": "Why is data[idx*8 + 7 : idx*8] illegal in SystemVerilog, how do you fix it using an indexed part-select, and what is the difference between packed and unpacked arrays in terms of memory layout and supported operations?",
+  "last_run_utc": "2026-12-27T00:41:12.407236+00:00"
 }
