@@ -1,14 +1,15 @@
 {
-  "current_day": 7,
+  "current_day": 8,
   "completed_days": [
     "Day 1: Logic Data Types & 4-State vs 2-State Variables",
     "Day 2: Combinational Logic with always_comb (MUX and Priority Encoder)",
     "Day 3: Sequential Logic with always_ff (D Flip-Flop with Async Reset)",
     "Day 4: Blocking (=) vs Non-Blocking (<=) Assignments with Pitfalls",
     "Day 5: Enums and Typedef in SystemVerilog",
-    "Day 6: Packed vs Unpacked Arrays and Slicing"
+    "Day 6: Packed vs Unpacked Arrays and Slicing",
+    "Day 7: Structs and Packed Structs for Protocol Headers"
   ],
-  "last_topic": "Packed vs Unpacked Arrays and Slicing",
-  "last_question": "Why is data[idx*8 + 7 : idx*8] illegal in SystemVerilog, how do you fix it using an indexed part-select, and what is the difference between packed and unpacked arrays in terms of memory layout and supported operations?",
-  "last_run_utc": "2026-12-27T00:41:12.407236+00:00"
+  "last_topic": "Structs and Packed Structs for Protocol Headers",
+  "last_question": "Suppose you define a packed struct { bit [3:0] version; logic [3:0] msg_type; bit [7:0] addr; } hdr_t; and assign a 16-bit bus containing X values to it. What are the exact bit positions of each field, is hdr_t treated as 2-state or 4-state, and when would you choose an unpacked struct over a packed struct?",
+  "last_run_utc": "2026-12-27T13:53:50.040794+00:00"
 }

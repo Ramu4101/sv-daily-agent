@@ -1,0 +1,34 @@
+# Day 7: Day 7: Structs and Packed Structs for Protocol Headers
+
+**Level:** Beginner
+
+## Yesterday's Interview Question — Answer
+
+In SystemVerilog, data[idx*8 + 7 : idx*8] is illegal because a standard [msb:lsb] part-select requires both bounds to be constant expressions so the compiler can statically guarantee a fixed slice width. Fix it with an indexed part-select where only the width is constant: data[idx*8 +: 8] (ascending from idx*8 to idx*8 + 7) or data[idx*8 + 7 -: 8] (descending from idx*8 + 7 to idx*8). Packed arrays (dimensions before the name, e.g. logic [3:0][7:0] a) store integral bits contiguously as a single vector and support full-vector assignment, slicing, arithmetic, and bitwise operations; unpacked arrays (dimensions after the name, e.g. logic [7:0] b [4]) store elements independently for any data type, do not allow bitwise or arithmetic operations across the whole array, and mainly support indexing, copying, and equality comparison between same-shaped arrays.
+
+## Concept Summary
+
+When designing or verifying hardware protocols (Ethernet, AXI, SPI frames, or custom packets), slicing raw buses with magic numbers like raw_in[19:16] is error-prone and hard to review. SystemVerilog structs solve this by grouping related fields under one name so you can write readable RTL like in_hdr.msg_type and in_hdr.addr. SystemVerilog offers two flavors: unpacked structs and packed structs. An unpacked struct (struct { ... }) stores each field independently, can hold any data type (including strings or unpacked arrays), and cannot be treated as a single bit vector or driven directly onto a bus. A packed struct (struct packed { ... }) restricts every member to integral types (like logic, bit, or packed enums) and packs all fields contiguously in memory as one synthesizable vector, letting you assign, compare, and slice it directly against a raw bus. One critical rule to memorize: in a packed struct, the FIRST field declared occupies the most-significant bits (MSBs) and the LAST field occupies the least-significant bits (LSB).
+
+## Design / Example (`pkt_hdr_proc.sv`)
+
+```systemverilog
+/* 24-bit combinational protocol header processor using a packed struct */ module pkt_hdr_proc (input logic [23:0] raw_in, output logic [23:0] raw_out, output logic hdr_valid, output logic is_write); /* First field sits at MSB [23:20]; last field sits at LSB [7:0] */ typedef struct packed { logic [3:0] version; logic [3:0] msg_type; logic [7:0] addr; logic [7:0] payload; } pkt_hdr_t; localparam logic [3:0] PROTO_VER = 4'h1; localparam logic [3:0] MSG_READ = 4'h0; localparam logic [3:0] MSG_WRITE = 4'h1; localparam logic [3:0] MSG_WACK = 4'h2; localparam logic [3:0] MSG_RACK = 4'h3; localparam logic [3:0] MSG_ERR = 4'hF; pkt_hdr_t in_hdr; pkt_hdr_t out_hdr; logic [3:0] resp_type; logic [7:0] resp_payload; always_comb begin /* Unpack raw 24-bit bus into named header fields */ in_hdr = raw_in; hdr_valid = (in_hdr.version == PROTO_VER) && ((in_hdr.msg_type == MSG_READ) || (in_hdr.msg_type == MSG_WRITE)); is_write = hdr_valid && (in_hdr.msg_type == MSG_WRITE); if (!hdr_valid) begin resp_type = MSG_ERR; resp_payload = 8'h00; end else if (is_write) begin resp_type = MSG_WACK; resp_payload = in_hdr.payload; end else begin resp_type = MSG_RACK; resp_payload = ~in_hdr.payload; end /* Pack response header back onto the raw output bus */ out_hdr = {in_hdr.version, resp_type, in_hdr.addr, resp_payload}; raw_out = out_hdr; end endmodule
+```
+
+## Testbench (`tb_pkt_hdr_proc.sv`)
+
+```systemverilog
+/* Self-checking testbench for pkt_hdr_proc */ module tb_pkt_hdr_proc; /* Mirror layout here; in larger designs share via a package or header file */ typedef struct packed { logic [3:0] version; logic [3:0] msg_type; logic [7:0] addr; logic [7:0] payload; } pkt_hdr_t; logic [23:0] raw_in; logic [23:0] raw_out; logic hdr_valid; logic is_write; pkt_hdr_t tx_hdr; pkt_hdr_t rx_hdr; int err_cnt; pkt_hdr_proc dut (.raw_in(raw_in), .raw_out(raw_out), .hdr_valid(hdr_valid), .is_write(is_write)); task run_test(input string name, input logic [3:0] ver, input logic [3:0] mtype, input logic [7:0] addr, input logic [7:0] pld, input logic exp_valid, input logic exp_write, input logic [3:0] exp_rtype, input logic [7:0] exp_rpld); begin /* Populate packed struct fields by name and drive raw bus */ tx_hdr.version = ver; tx_hdr.msg_type = mtype; tx_hdr.addr = addr; tx_hdr.payload = pld; raw_in = tx_hdr; #1; rx_hdr = raw_out; /* Verify MSB-to-LSB packed bit order matches concatenation order */ if (raw_in !== {ver, mtype, addr, pld}) begin $error("%s: packing mismatch raw_in=%h", name, raw_in); err_cnt = err_cnt + 1; end if (hdr_valid !== exp_valid || is_write !== exp_write || rx_hdr.version !== ver || rx_hdr.msg_type !== exp_rtype || rx_hdr.addr !== addr || rx_hdr.payload !== exp_rpld) begin $error("%s: got valid=%b wr=%b ver=%h type=%h addr=%h pld=%h", name, hdr_valid, is_write, rx_hdr.version, rx_hdr.msg_type, rx_hdr.addr, rx_hdr.payload); err_cnt = err_cnt + 1; end else begin $display("PASS %s: raw_in=%h raw_out=%h", name, raw_in, raw_out); end end endtask initial begin err_cnt = 0; run_test("VALID_READ", 4'h1, 4'h0, 8'h3A, 8'h55, 1'b1, 1'b0, 4'h3, 8'hAA); run_test("VALID_WRITE", 4'h1, 4'h1, 8'h7F, 8'hC3, 1'b1, 1'b1, 4'h2, 8'hC3); run_test("BAD_VERSION", 4'h2, 4'h1, 8'h10, 8'h99, 1'b0, 1'b0, 4'hF, 8'h00); run_test("BAD_MSGTYPE", 4'h1, 4'h4, 8'h22, 8'h11, 1'b0, 1'b0, 4'hF, 8'h00); run_test("READ_ZERO", 4'h1, 4'h0, 8'hFF, 8'h00, 1'b1, 1'b0, 4'h3, 8'hFF); if (err_cnt == 0) begin $display("ALL TESTS PASSED (5/5)"); end else begin $display("TESTS FAILED: %0d error(s)", err_cnt); end $finish; end endmodule
+```
+
+## Key Takeaways
+
+- In a struct packed, the first declared member maps to the MSBs and the last member maps to the LSBs; double-check field order against your protocol spec's endianness and bit table.
+- Use packed structs for hardware buses and protocol headers because they synthesize as contiguous bit vectors and allow direct vector assignment and comparison.
+- Avoid mixing 2-state (bit) and 4-state (logic) types inside a packed struct unintentionally: if even one member is 4-state, the entire packed struct becomes 4-state (X/Z propagation applies to all fields).
+- In production multi-file designs, declare shared protocol structs once in a SystemVerilog package (not duplicated across RTL and TB) so layout changes stay synchronized; note that older open-source simulators have limited support for unpacked structs and assignment patterns like '{field: val}.
+
+## Today's Interview Question
+
+Suppose you define a packed struct { bit [3:0] version; logic [3:0] msg_type; bit [7:0] addr; } hdr_t; and assign a 16-bit bus containing X values to it. What are the exact bit positions of each field, is hdr_t treated as 2-state or 4-state, and when would you choose an unpacked struct over a packed struct?
