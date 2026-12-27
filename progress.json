@@ -1,5 +1,5 @@
 {
-  "current_day": 8,
+  "current_day": 9,
   "completed_days": [
     "Day 1: Logic Data Types & 4-State vs 2-State Variables",
     "Day 2: Combinational Logic with always_comb (MUX and Priority Encoder)",
@@ -7,9 +7,10 @@
     "Day 4: Blocking (=) vs Non-Blocking (<=) Assignments with Pitfalls",
     "Day 5: Enums and Typedef in SystemVerilog",
     "Day 6: Packed vs Unpacked Arrays and Slicing",
-    "Day 7: Structs and Packed Structs for Protocol Headers"
+    "Day 7: Structs and Packed Structs for Protocol Headers",
+    "Day 8: Parameterized N-Bit Counter with Enable and Load"
   ],
-  "last_topic": "Structs and Packed Structs for Protocol Headers",
-  "last_question": "Suppose you define a packed struct { bit [3:0] version; logic [3:0] msg_type; bit [7:0] addr; } hdr_t; and assign a 16-bit bus containing X values to it. What are the exact bit positions of each field, is hdr_t treated as 2-state or 4-state, and when would you choose an unpacked struct over a packed struct?",
-  "last_run_utc": "2026-12-27T13:53:50.040794+00:00"
+  "last_topic": "Parameterized N-Bit Counter with Enable and Load",
+  "last_question": "Suppose you cascade two param_counter instances to build a 16-bit counter by connecting lower_tc to upper_en. Explain whether any timing/glitch or logic issue occurs when load is asserted simultaneously on both stages, and how you would modify tc or the top-level connection for a clean single-cycle rollover and load.",
+  "last_run_utc": "2026-12-27T18:39:29.343493+00:00"
 }
