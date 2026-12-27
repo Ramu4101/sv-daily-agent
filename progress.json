@@ -1,5 +1,5 @@
 {
-  "current_day": 9,
+  "current_day": 10,
   "completed_days": [
     "Day 1: Logic Data Types & 4-State vs 2-State Variables",
     "Day 2: Combinational Logic with always_comb (MUX and Priority Encoder)",
@@ -8,9 +8,10 @@
     "Day 5: Enums and Typedef in SystemVerilog",
     "Day 6: Packed vs Unpacked Arrays and Slicing",
     "Day 7: Structs and Packed Structs for Protocol Headers",
-    "Day 8: Parameterized N-Bit Counter with Enable and Load"
+    "Day 8: Parameterized N-Bit Counter with Enable and Load",
+    "Day 9: 3-State Moore FSM (Sequence Detector 101)"
   ],
-  "last_topic": "Parameterized N-Bit Counter with Enable and Load",
-  "last_question": "Suppose you cascade two param_counter instances to build a 16-bit counter by connecting lower_tc to upper_en. Explain whether any timing/glitch or logic issue occurs when load is asserted simultaneously on both stages, and how you would modify tc or the top-level connection for a clean single-cycle rollover and load.",
-  "last_run_utc": "2026-12-27T18:39:29.343493+00:00"
+  "last_topic": "3-State Moore FSM (Sequence Detector 101)",
+  "last_question": "Why does an overlapping Moore sequence detector for the 3-bit pattern \"101\" require 4 states while a Mealy detector needs only 3, and what are the timing and glitch trade-offs between the two?",
+  "last_run_utc": "2026-12-27T22:40:52.752211+00:00"
 }
