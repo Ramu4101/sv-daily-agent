@@ -1,5 +1,5 @@
 {
-  "current_day": 10,
+  "current_day": 11,
   "completed_days": [
     "Day 1: Logic Data Types & 4-State vs 2-State Variables",
     "Day 2: Combinational Logic with always_comb (MUX and Priority Encoder)",
@@ -9,9 +9,10 @@
     "Day 6: Packed vs Unpacked Arrays and Slicing",
     "Day 7: Structs and Packed Structs for Protocol Headers",
     "Day 8: Parameterized N-Bit Counter with Enable and Load",
-    "Day 9: 3-State Moore FSM (Sequence Detector 101)"
+    "Day 9: 3-State Moore FSM (Sequence Detector 101)",
+    "Day 10: Mealy vs Moore FSM Comparison (Edge Detector)"
   ],
-  "last_topic": "3-State Moore FSM (Sequence Detector 101)",
-  "last_question": "Why does an overlapping Moore sequence detector for the 3-bit pattern \"101\" require 4 states while a Mealy detector needs only 3, and what are the timing and glitch trade-offs between the two?",
-  "last_run_utc": "2026-12-27T22:40:52.752211+00:00"
+  "last_topic": "Mealy vs Moore FSM Comparison (Edge Detector)",
+  "last_question": "If you need to drive an external chip-to-chip control signal or a clock-domain-crossing synchronizer input from an FSM, would you choose a Mealy or Moore output (or registered Mealy), and why? Also, why does `next_state = din ? MOORE_RISE : MOORE_ZERO;` fail to compile under strict SystemVerilog rules?",
+  "last_run_utc": "2026-12-28T10:05:09.946475+00:00"
 }
