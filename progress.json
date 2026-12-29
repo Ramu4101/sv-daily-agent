@@ -1,5 +1,5 @@
 {
-  "current_day": 12,
+  "current_day": 13,
   "completed_days": [
     "Day 1: Logic Data Types & 4-State vs 2-State Variables",
     "Day 2: Combinational Logic with always_comb (MUX and Priority Encoder)",
@@ -11,9 +11,10 @@
     "Day 8: Parameterized N-Bit Counter with Enable and Load",
     "Day 9: 3-State Moore FSM (Sequence Detector 101)",
     "Day 10: Mealy vs Moore FSM Comparison (Edge Detector)",
-    "Day 11: SystemVerilog Interfaces and Modports"
+    "Day 11: SystemVerilog Interfaces and Modports",
+    "Day 12: Parameterized Synchronous FIFO with Full/Empty Flags"
   ],
-  "last_topic": "SystemVerilog Interfaces and Modports",
-  "last_question": "What is the difference between passing an interface with a modport versus without a modport to an RTL module, and what synthesis or lint bugs can omitting modports hide?",
-  "last_run_utc": "2026-12-28T20:43:56.923984+00:00"
+  "last_topic": "Parameterized Synchronous FIFO with Full/Empty Flags",
+  "last_question": "Suppose a synchronous FIFO has DEPTH = 6 (non-power-of-2). Why does the extra-MSB pointer wrap-around trick break, and how would you modify the pointer update and full/empty/count logic to support an arbitrary DEPTH?",
+  "last_run_utc": "2026-12-29T03:15:22.955348+00:00"
 }
