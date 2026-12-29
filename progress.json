@@ -1,5 +1,5 @@
 {
-  "current_day": 15,
+  "current_day": 16,
   "completed_days": [
     "Day 1: Logic Data Types & 4-State vs 2-State Variables",
     "Day 2: Combinational Logic with always_comb (MUX and Priority Encoder)",
@@ -14,9 +14,10 @@
     "Day 11: SystemVerilog Interfaces and Modports",
     "Day 12: Parameterized Synchronous FIFO with Full/Empty Flags",
     "Day 13: Shift Register (SIPO/PISO) and Generate Blocks",
-    "Day 14: Self-Checking Testbench with Tasks and Functions"
+    "Day 14: Self-Checking Testbench with Tasks and Functions",
+    "Day 15: Dynamic Arrays, Queues, and Associative Arrays"
   ],
-  "last_topic": "Self-Checking Testbench with Tasks and Functions",
-  "last_question": "In SystemVerilog, what are the key differences between a task and a function, and why can a task call a function while a function cannot call a task that consumes time? Also, what bug occurs if a non-automatic driver task is called concurrently from two branches of a fork...join?",
-  "last_run_utc": "2026-12-29T18:28:35.780166+00:00"
+  "last_topic": "Dynamic Arrays, Queues, and Associative Arrays",
+  "last_question": "You are building a verification environment for a DMA controller with (a) a variable-length payload per packet, (b) an in-order completion FIFO scoreboard, and (c) a reference model for a 64-bit byte-addressable system memory where only a few thousand addresses are touched. Which SystemVerilog array type should you choose for each, and what common bugs occur if you resize a dynamic array with new[M] instead of new[M](arr) or read an uninitialized key from an associative array?",
+  "last_run_utc": "2026-12-29T23:53:18.625124+00:00"
 }
