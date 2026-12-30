@@ -1,5 +1,5 @@
 {
-  "current_day": 16,
+  "current_day": 17,
   "completed_days": [
     "Day 1: Logic Data Types & 4-State vs 2-State Variables",
     "Day 2: Combinational Logic with always_comb (MUX and Priority Encoder)",
@@ -15,9 +15,10 @@
     "Day 12: Parameterized Synchronous FIFO with Full/Empty Flags",
     "Day 13: Shift Register (SIPO/PISO) and Generate Blocks",
     "Day 14: Self-Checking Testbench with Tasks and Functions",
-    "Day 15: Dynamic Arrays, Queues, and Associative Arrays"
+    "Day 15: Dynamic Arrays, Queues, and Associative Arrays",
+    "Day 16: Classes, Constructors, and Object Handles in SV"
   ],
-  "last_topic": "Dynamic Arrays, Queues, and Associative Arrays",
-  "last_question": "You are building a verification environment for a DMA controller with (a) a variable-length payload per packet, (b) an in-order completion FIFO scoreboard, and (c) a reference model for a 64-bit byte-addressable system memory where only a few thousand addresses are touched. Which SystemVerilog array type should you choose for each, and what common bugs occur if you resize a dynamic array with new[M] instead of new[M](arr) or read an uninitialized key from an associative array?",
-  "last_run_utc": "2026-12-29T23:53:18.625124+00:00"
+  "last_topic": "Classes, Constructors, and Object Handles in SV",
+  "last_question": "Suppose a SystemVerilog class 'txn' contains a scalar 'bit [31:0] addr' and a nested object handle 'cfg_obj cfg;'. Starting with t1.addr == 32'h0 and t1.cfg.mode == 1, you execute: 'txn t2 = t1; txn t3 = new t1; t2.addr = 32'hA; t3.addr = 32'hB; t3.cfg.mode = 2;'. What are the resulting values of t1.addr, t1.cfg.mode, and t2.cfg.mode, and how do you prevent the unintended mutation of t1.cfg.mode? Also, if you pass t1 by default input direction into 'function void modify(txn t)', what is the difference between executing 't.addr = 32'hF;' versus 't = new();' inside modify()?",
+  "last_run_utc": "2026-12-30T03:50:12.377722+00:00"
 }
