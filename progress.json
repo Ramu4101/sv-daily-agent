@@ -1,5 +1,5 @@
 {
-  "current_day": 18,
+  "current_day": 19,
   "completed_days": [
     "Day 1: Logic Data Types & 4-State vs 2-State Variables",
     "Day 2: Combinational Logic with always_comb (MUX and Priority Encoder)",
@@ -17,9 +17,10 @@
     "Day 14: Self-Checking Testbench with Tasks and Functions",
     "Day 15: Dynamic Arrays, Queues, and Associative Arrays",
     "Day 16: Classes, Constructors, and Object Handles in SV",
-    "Day 17: Inheritance, Polymorphism, and Virtual Methods"
+    "Day 17: Inheritance, Polymorphism, and Virtual Methods",
+    "Day 18: Mailbox and Semaphore for Inter-Process Communication"
   ],
-  "last_topic": "Inheritance, Polymorphism, and Virtual Methods",
-  "last_question": "In SystemVerilog, suppose class base has a virtual function void display() and a non-virtual function void info(), and class child extends base overrides both and adds function void child_only(). You execute: base b; child c = new(); b = c;. What gets called for b.display() and b.info()? Why would calling b.child_only() fail, and what happens if you execute $cast(c2, b) as a task versus if ($cast(c2, b)) when b actually holds a base object? Finally, can a base class constructor be declared virtual, and what happens if you call a virtual method from inside base::new()?",
-  "last_run_utc": "2026-12-30T11:23:40.847480+00:00"
+  "last_topic": "Mailbox and Semaphore for Inter-Process Communication",
+  "last_question": "Why should you allocate a new transaction object inside the producer loop before calling mbx.put(tr) instead of reusing a single handle? Also, on a bounded mailbox of depth 1, how does calling mbx.peek(tr) versus mbx.get(tr) affect a blocked producer, and how does semaphore::get(2) behave when only 1 key is currently available?",
+  "last_run_utc": "2026-12-30T18:35:40.144342+00:00"
 }
