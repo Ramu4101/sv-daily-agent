@@ -1,0 +1,35 @@
+# Day 19: Fork-Join, Fork-Join_any, and Fork-Join_none
+
+**Level:** Intermediate
+
+## Yesterday's Interview Question — Answer
+
+A mailbox stores object handles rather than deep copies; reusing one handle and overwriting its fields in the producer loop causes every mailbox entry to alias the same object, so the consumer sees only the last overwritten values. Calling tr = new() inside the loop allocates a distinct transaction object for each put(). On a bounded mailbox of depth 1, mbx.peek(tr) copies the item without removing it, leaving the mailbox full and keeping the blocked producer stalled; mbx.get(tr) removes the item, drops the count to 0, and unblocks the producer. When only 1 key is available, semaphore::get(2) is atomic and blocking: it does not take the single key partially, and instead blocks until at least 2 keys are available before decrementing the count by 2 (whereas try_get(2) returns 0 immediately without blocking or taking a key).
+
+## Concept Summary
+
+SystemVerilog provides three fork-join constructs to launch concurrent threads inside procedural blocks. fork...join blocks the parent process until every parallel branch completes, making it ideal when all tasks (such as parallel bus transactions or memory initializations) must finish before moving forward. fork...join_any unblocks as soon as any single branch finishes, which is the standard pattern for implementing timeouts or race-to-first-event monitors; it is commonly paired with disable fork to cancel the remaining losing branches. fork...join_none does not block at all: the parent continues immediately while the spawned threads are queued to start once the parent hits a blocking statement or ends its current time slice, making it essential for spawning background drivers, monitors, and parallel test workers. When spawning fork...join_none threads inside a loop, always copy the loop index into a local automatic variable inside the loop body so each thread retains its own unique value. Finally, use wait fork to synchronize on remaining active child threads, and isolate disable fork inside a wrapper fork...join block so you never accidentally kill unrelated background threads belonging to the same parent process.
+
+## Design / Example (`fork_join_pkg.sv`)
+
+```systemverilog
+package fork_join_pkg; timeunit 1ns; timeprecision 1ps; /* Demonstrates fork-join: blocks until all branches finish (25ns). */ task automatic run_fork_join(output time elapsed, output logic [1:0] done_mask); time t0 = $time; logic [1:0] mask = 2'b00; fork begin #10; mask[0] = 1'b1; end begin #25; mask[1] = 1'b1; end join elapsed = $time - t0; done_mask = mask; endtask /* Demonstrates fork-join_any + scoped disable fork: returns on first branch (10ns). */ task automatic run_fork_join_any(output time elapsed, output logic [1:0] done_mask); time t0 = $time; logic [1:0] mask = 2'b00; /* Wrapping in fork..join isolates disable fork to only these two branches. */ fork begin fork begin #10; mask[0] = 1'b1; end begin #30; mask[1] = 1'b1; end join_any disable fork; end join elapsed = $time - t0; /* Advance past 30ns to confirm disabled branch never executes. */ #25; done_mask = mask; endtask /* Demonstrates fork-join_none + automatic loop capture + wait fork. */ task automatic run_fork_join_none(output time spawn_elapsed, output time total_elapsed, output int spawn_count, output int final_count, output int sum_ids); time t0 = $time; int cnt = 0; int sum = 0; for (int i = 0; i < 3; i++) begin /* Capture i per iteration so each thread keeps its own unique id. */ automatic int id = i; fork begin #((id + 1) * 5); sum += id; cnt++; end join_none end spawn_elapsed = $time - t0; spawn_count = cnt; /* Block until all spawned join_none child threads complete (15ns). */ wait fork; total_elapsed = $time - t0; final_count = cnt; sum_ids = sum; endtask endpackage
+```
+
+## Testbench (`tb_fork_join.sv`)
+
+```systemverilog
+module tb_fork_join; timeunit 1ns; timeprecision 1ps; import fork_join_pkg::*; int errors = 0; time t_all, t_any, t_spawn, t_total; logic [1:0] mask_all, mask_any; int spawn_cnt, final_cnt, sum_ids; task automatic check_time(input string name, input time got, input time exp); if (got !== exp) begin $display("FAIL %s: got %0t expected %0t", name, got, exp); errors++; end else begin $display("PASS %s: %0t", name, got); end endtask task automatic check_int(input string name, input int got, input int exp); if (got !== exp) begin $display("FAIL %s: got %0d expected %0d", name, got, exp); errors++; end else begin $display("PASS %s: %0d", name, got); end endtask initial begin /* 1. Verify fork-join waits for slowest branch (25ns) and runs both. */ run_fork_join(t_all, mask_all); check_time("fork_join elapsed", t_all, 64'd25); check_int("fork_join mask", int'(mask_all), 3); /* 2. Verify fork-join_any exits at 10ns and disable fork kills 30ns branch. */ run_fork_join_any(t_any, mask_any); check_time("fork_join_any elapsed", t_any, 64'd10); check_int("fork_join_any mask", int'(mask_any), 1); /* 3. Verify fork-join_none returns at 0ns, keeps loop IDs, wait fork finishes at 15ns. */ run_fork_join_none(t_spawn, t_total, spawn_cnt, final_cnt, sum_ids); check_time("fork_join_none spawn_elapsed", t_spawn, 64'd0); check_int("fork_join_none spawn_count", spawn_cnt, 0); check_time("fork_join_none total_elapsed", t_total, 64'd15); check_int("fork_join_none final_count", final_cnt, 3); check_int("fork_join_none sum_ids", sum_ids, 3); if (errors == 0) begin $display("ALL TESTS PASSED"); end else begin $fatal(1, "TESTBENCH FAILED with %0d error(s)", errors); end $finish; end endmodule
+```
+
+## Key Takeaways
+
+- fork...join waits for all child branches, fork...join_any waits for the first branch to complete, and fork...join_none returns immediately without blocking the parent process.
+- Threads spawned with fork...join_none do not begin executing until the parent executes a blocking statement (such as #, @, wait, or wait fork) or ends its current execution slice.
+- Always capture a for-loop index into a local automatic variable inside the loop body before fork...join_none; referencing the loop variable directly causes every thread to see the final updated value.
+- Always isolate disable fork inside a wrapper fork begin ... end join block so it only terminates the remaining siblings from that fork...join_any and does not accidentally kill unrelated background threads.
+- Update local variables inside forked threads and assign task output arguments only after joining (wait fork / join), because SystemVerilog task output arguments use copy-out semantics on task return.
+
+## Today's Interview Question
+
+In a for (int i = 0; i < 4; i++) loop that spawns threads using fork...join_none, what happens if you reference i directly inside the forked block instead of copying it into an automatic variable? Also, why is it risky to call disable fork immediately after a fork...join_any inside a task that already has other active background fork...join_none threads, and how do you safely limit its scope?

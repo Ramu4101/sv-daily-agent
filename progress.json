@@ -1,5 +1,5 @@
 {
-  "current_day": 19,
+  "current_day": 20,
   "completed_days": [
     "Day 1: Logic Data Types & 4-State vs 2-State Variables",
     "Day 2: Combinational Logic with always_comb (MUX and Priority Encoder)",
@@ -18,9 +18,10 @@
     "Day 15: Dynamic Arrays, Queues, and Associative Arrays",
     "Day 16: Classes, Constructors, and Object Handles in SV",
     "Day 17: Inheritance, Polymorphism, and Virtual Methods",
-    "Day 18: Mailbox and Semaphore for Inter-Process Communication"
+    "Day 18: Mailbox and Semaphore for Inter-Process Communication",
+    "Day 19: Fork-Join, Fork-Join_any, and Fork-Join_none"
   ],
-  "last_topic": "Mailbox and Semaphore for Inter-Process Communication",
-  "last_question": "Why should you allocate a new transaction object inside the producer loop before calling mbx.put(tr) instead of reusing a single handle? Also, on a bounded mailbox of depth 1, how does calling mbx.peek(tr) versus mbx.get(tr) affect a blocked producer, and how does semaphore::get(2) behave when only 1 key is currently available?",
-  "last_run_utc": "2026-12-30T18:35:40.144342+00:00"
+  "last_topic": "Fork-Join, Fork-Join_any, and Fork-Join_none",
+  "last_question": "In a for (int i = 0; i < 4; i++) loop that spawns threads using fork...join_none, what happens if you reference i directly inside the forked block instead of copying it into an automatic variable? Also, why is it risky to call disable fork immediately after a fork...join_any inside a task that already has other active background fork...join_none threads, and how do you safely limit its scope?",
+  "last_run_utc": "2026-12-30T23:59:50.570899+00:00"
 }
