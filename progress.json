@@ -1,5 +1,5 @@
 {
-  "current_day": 20,
+  "current_day": 21,
   "completed_days": [
     "Day 1: Logic Data Types & 4-State vs 2-State Variables",
     "Day 2: Combinational Logic with always_comb (MUX and Priority Encoder)",
@@ -19,9 +19,10 @@
     "Day 16: Classes, Constructors, and Object Handles in SV",
     "Day 17: Inheritance, Polymorphism, and Virtual Methods",
     "Day 18: Mailbox and Semaphore for Inter-Process Communication",
-    "Day 19: Fork-Join, Fork-Join_any, and Fork-Join_none"
+    "Day 19: Fork-Join, Fork-Join_any, and Fork-Join_none",
+    "Day 20: Clocking Blocks and Race Condition Prevention"
   ],
-  "last_topic": "Fork-Join, Fork-Join_any, and Fork-Join_none",
-  "last_question": "In a for (int i = 0; i < 4; i++) loop that spawns threads using fork...join_none, what happens if you reference i directly inside the forked block instead of copying it into an automatic variable? Also, why is it risky to call disable fork immediately after a fork...join_any inside a task that already has other active background fork...join_none threads, and how do you safely limit its scope?",
-  "last_run_utc": "2026-12-30T23:59:50.570899+00:00"
+  "last_topic": "Clocking Blocks and Race Condition Prevention",
+  "last_question": "In a SystemVerilog clocking block with default input #1step output #0, which IEEE 1800 event scheduling regions are used for sampling inputs and driving outputs, why is it illegal to drive a clocking block output using a blocking assignment (=), and how does input #1step differ from input #0?",
+  "last_run_utc": "2026-12-31T05:00:56.679292+00:00"
 }
