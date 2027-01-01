@@ -1,5 +1,5 @@
 {
-  "current_day": 23,
+  "current_day": 24,
   "completed_days": [
     "Day 1: Logic Data Types & 4-State vs 2-State Variables",
     "Day 2: Combinational Logic with always_comb (MUX and Priority Encoder)",
@@ -22,9 +22,10 @@
     "Day 19: Fork-Join, Fork-Join_any, and Fork-Join_none",
     "Day 20: Clocking Blocks and Race Condition Prevention",
     "Day 21: Constrained Randomization (rand, randc, constraint)",
-    "Day 22: Constraint Types: Inside, Dist, Implication, Solve-Before"
+    "Day 22: Constraint Types: Inside, Dist, Implication, Solve-Before",
+    "Day 23: Functional Coverage: Covergroups, Coverpoints, and Cross"
   ],
-  "last_topic": "Constraint Types: Inside, Dist, Implication, Solve-Before",
-  "last_question": "Given rand bit [3:0] len; with constraint c_dist { len dist { 0 := 20, [1:4] := 10, [5:8] :/ 20 }; }, what are the exact probabilities of len == 0, len == 2, len == 6, and len == 12? If you then add rand bit is_zero; constraint c_imp { is_zero -> (len == 0); }, why is is_zero skewed without solve is_zero before len;, and how does adding solve is_zero before len; change both P(is_zero == 1) and the unconditional P(len == 0)?",
-  "last_run_utc": "2026-12-31T20:19:27.875769+00:00"
+  "last_topic": "Functional Coverage: Covergroups, Coverpoints, and Cross",
+  "last_question": "Given a covergroup with cp_a having bins low = {[0:3]}, mid = {[4:7]}, and other = default;, and cp_b having b0 = {0}, b1 = {1}, what happens to cp_a's coverage and cross cp_a, cp_b when values 8..15 are sampled? Additionally, how do ignore_bins and illegal_bins differ inside a coverpoint, and when do you need option.per_instance = 1 with get_inst_coverage() versus get_coverage()?",
+  "last_run_utc": "2027-01-01T01:28:38.012104+00:00"
 }
