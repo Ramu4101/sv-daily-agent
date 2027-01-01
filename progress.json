@@ -1,5 +1,5 @@
 {
-  "current_day": 24,
+  "current_day": 25,
   "completed_days": [
     "Day 1: Logic Data Types & 4-State vs 2-State Variables",
     "Day 2: Combinational Logic with always_comb (MUX and Priority Encoder)",
@@ -23,9 +23,10 @@
     "Day 20: Clocking Blocks and Race Condition Prevention",
     "Day 21: Constrained Randomization (rand, randc, constraint)",
     "Day 22: Constraint Types: Inside, Dist, Implication, Solve-Before",
-    "Day 23: Functional Coverage: Covergroups, Coverpoints, and Cross"
+    "Day 23: Functional Coverage: Covergroups, Coverpoints, and Cross",
+    "Day 24: SystemVerilog Assertions (SVA): Immediate vs Concurrent"
   ],
-  "last_topic": "Functional Coverage: Covergroups, Coverpoints, and Cross",
-  "last_question": "Given a covergroup with cp_a having bins low = {[0:3]}, mid = {[4:7]}, and other = default;, and cp_b having b0 = {0}, b1 = {1}, what happens to cp_a's coverage and cross cp_a, cp_b when values 8..15 are sampled? Additionally, how do ignore_bins and illegal_bins differ inside a coverpoint, and when do you need option.per_instance = 1 with get_inst_coverage() versus get_coverage()?",
-  "last_run_utc": "2027-01-01T01:28:38.012104+00:00"
+  "last_topic": "SystemVerilog Assertions (SVA): Immediate vs Concurrent",
+  "last_question": "On a rising clock edge where signal q is updated via a non-blocking assignment (q <= d), what value does a simple immediate assertion inside the same always_ff see versus a concurrent assert property @(posedge clk) versus an assert final inside always_comb? Additionally, how do you distinguish real passes from vacuous passes in SVA regression sign-off?",
+  "last_run_utc": "2027-01-01T08:44:39.698683+00:00"
 }
