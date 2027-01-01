@@ -1,5 +1,5 @@
 {
-  "current_day": 26,
+  "current_day": 27,
   "completed_days": [
     "Day 1: Logic Data Types & 4-State vs 2-State Variables",
     "Day 2: Combinational Logic with always_comb (MUX and Priority Encoder)",
@@ -25,9 +25,10 @@
     "Day 22: Constraint Types: Inside, Dist, Implication, Solve-Before",
     "Day 23: Functional Coverage: Covergroups, Coverpoints, and Cross",
     "Day 24: SystemVerilog Assertions (SVA): Immediate vs Concurrent",
-    "Day 25: SVA Sequences, Implications (|-> vs |=>), and Req-Ack"
+    "Day 25: SVA Sequences, Implications (|-> vs |=>), and Req-Ack",
+    "Day 26: Valid-Ready Handshake Protocol (AXI-Style Channel) RTL & Checks"
   ],
-  "last_topic": "SVA Sequences, Implications (|-> vs |=>), and Req-Ack",
-  "last_question": "Compare `req |-> ##[1:4] ack` versus `$rose(req) |=> ##[0:3] ack` when `req` stays asserted for 3 consecutive cycles before `ack` arrives. On which clock cycle(s) does each property launch a thread, why can the first form cause unintended duplicate threads or failures after `ack` returns, and how would you write an SVA rule to forbid a second `req` while a handshake is still pending?",
-  "last_run_utc": "2027-01-01T16:58:46.834668+00:00"
+  "last_topic": "Valid-Ready Handshake Protocol (AXI-Style Channel) RTL & Checks",
+  "last_question": "Suppose a designer replaces a 2-entry skid buffer (s_ready = !skid_valid) with a 1-entry forward register slice using assign s_ready = m_ready || !m_valid;. How does this affect (a) combinational timing paths, (b) peak throughput, and (c) deadlock risk when a downstream slave waits to see m_valid before asserting m_ready? Contrast that with accidentally writing assign m_valid = s_valid && m_ready;.",
+  "last_run_utc": "2027-01-01T22:33:03.516686+00:00"
 }
