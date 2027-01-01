@@ -1,5 +1,5 @@
 {
-  "current_day": 25,
+  "current_day": 26,
   "completed_days": [
     "Day 1: Logic Data Types & 4-State vs 2-State Variables",
     "Day 2: Combinational Logic with always_comb (MUX and Priority Encoder)",
@@ -24,9 +24,10 @@
     "Day 21: Constrained Randomization (rand, randc, constraint)",
     "Day 22: Constraint Types: Inside, Dist, Implication, Solve-Before",
     "Day 23: Functional Coverage: Covergroups, Coverpoints, and Cross",
-    "Day 24: SystemVerilog Assertions (SVA): Immediate vs Concurrent"
+    "Day 24: SystemVerilog Assertions (SVA): Immediate vs Concurrent",
+    "Day 25: SVA Sequences, Implications (|-> vs |=>), and Req-Ack"
   ],
-  "last_topic": "SystemVerilog Assertions (SVA): Immediate vs Concurrent",
-  "last_question": "On a rising clock edge where signal q is updated via a non-blocking assignment (q <= d), what value does a simple immediate assertion inside the same always_ff see versus a concurrent assert property @(posedge clk) versus an assert final inside always_comb? Additionally, how do you distinguish real passes from vacuous passes in SVA regression sign-off?",
-  "last_run_utc": "2027-01-01T08:44:39.698683+00:00"
+  "last_topic": "SVA Sequences, Implications (|-> vs |=>), and Req-Ack",
+  "last_question": "Compare `req |-> ##[1:4] ack` versus `$rose(req) |=> ##[0:3] ack` when `req` stays asserted for 3 consecutive cycles before `ack` arrives. On which clock cycle(s) does each property launch a thread, why can the first form cause unintended duplicate threads or failures after `ack` returns, and how would you write an SVA rule to forbid a second `req` while a handshake is still pending?",
+  "last_run_utc": "2027-01-01T16:58:46.834668+00:00"
 }
