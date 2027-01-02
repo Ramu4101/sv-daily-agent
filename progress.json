@@ -1,5 +1,5 @@
 {
-  "current_day": 27,
+  "current_day": 28,
   "completed_days": [
     "Day 1: Logic Data Types & 4-State vs 2-State Variables",
     "Day 2: Combinational Logic with always_comb (MUX and Priority Encoder)",
@@ -26,9 +26,10 @@
     "Day 23: Functional Coverage: Covergroups, Coverpoints, and Cross",
     "Day 24: SystemVerilog Assertions (SVA): Immediate vs Concurrent",
     "Day 25: SVA Sequences, Implications (|-> vs |=>), and Req-Ack",
-    "Day 26: Valid-Ready Handshake Protocol (AXI-Style Channel) RTL & Checks"
+    "Day 26: Valid-Ready Handshake Protocol (AXI-Style Channel) RTL & Checks",
+    "Day 27: APB-Style Slave Register Interface Design & Testbench"
   ],
-  "last_topic": "Valid-Ready Handshake Protocol (AXI-Style Channel) RTL & Checks",
-  "last_question": "Suppose a designer replaces a 2-entry skid buffer (s_ready = !skid_valid) with a 1-entry forward register slice using assign s_ready = m_ready || !m_valid;. How does this affect (a) combinational timing paths, (b) peak throughput, and (c) deadlock risk when a downstream slave waits to see m_valid before asserting m_ready? Contrast that with accidentally writing assign m_valid = s_valid && m_ready;.",
-  "last_run_utc": "2027-01-01T22:33:03.516686+00:00"
+  "last_topic": "APB-Style Slave Register Interface Design & Testbench",
+  "last_question": "Your APB slave inserts variable wait states by holding pready low until a slower asynchronous clock domain completes a register access via a req/ack toggle handshake. (a) What breaks if an errant master drops psel mid-wait before pready asserts? (b) Why is it unsafe to assert pready directly from the synchronized ack without completing the full req-low/ack-low (or toggle) handshake before launching the next back-to-back transfer? (c) How would you prevent a stale ack from falsely completing the next APB transaction?",
+  "last_run_utc": "2027-01-02T02:53:59.394575+00:00"
 }
