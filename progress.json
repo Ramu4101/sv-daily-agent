@@ -1,5 +1,5 @@
 {
-  "current_day": 29,
+  "current_day": 30,
   "completed_days": [
     "Day 1: Logic Data Types & 4-State vs 2-State Variables",
     "Day 2: Combinational Logic with always_comb (MUX and Priority Encoder)",
@@ -28,9 +28,10 @@
     "Day 25: SVA Sequences, Implications (|-> vs |=>), and Req-Ack",
     "Day 26: Valid-Ready Handshake Protocol (AXI-Style Channel) RTL & Checks",
     "Day 27: APB-Style Slave Register Interface Design & Testbench",
-    "Day 28: Layered Testbench Architecture (Generator, Driver, Monitor, Scoreboard)"
+    "Day 28: Layered Testbench Architecture (Generator, Driver, Monitor, Scoreboard)",
+    "Day 29: UVM Basics: uvm_component vs uvm_object and Phasing"
   ],
-  "last_topic": "Layered Testbench Architecture (Generator, Driver, Monitor, Scoreboard)",
-  "last_question": "In a layered SystemVerilog testbench, your scoreboard occasionally reports phantom mismatches whenever the driver inserts backpressure or stalls. On investigation, you discover the generator was reusing a single transaction handle and calling gen2drv.put(tr), and the scoreboard was fed directly from the generator instead of the monitor. Explain both bugs, how you would fix them, and how you would detect if the monitor or scoreboard stops receiving transactions before the end of the test.",
-  "last_run_utc": "2027-01-02T09:42:43.842363+00:00"
+  "last_topic": "UVM Basics: uvm_component vs uvm_object and Phasing",
+  "last_question": "Why does build_phase execute top-down while connect_phase executes bottom-up in UVM? Also, what happens if you create a uvm_component during run_phase, call uvm_config_db::set() after build_phase for a component that reads it in build_phase, or forget to raise an objection in run_phase?",
+  "last_run_utc": "2027-01-02T16:37:12.945375+00:00"
 }
